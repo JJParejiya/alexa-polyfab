@@ -1,0 +1,209 @@
+/* Alexa Polyfab: shared styles for every page
+   1 tokens  2 base  3 type and buttons  4 header  5 drawer
+   6 forms  7 footer, mobile bar and fixed buttons */
+
+/* 1 tokens -------------------------------------------------- */
+@font-face{font-family:Jost;src:url(../fonts/jost.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:Hanken;src:url(../fonts/hanken.woff2) format("woff2");font-weight:400 700;font-display:swap}
+@font-face{font-family:JostFallback;src:local("Century Gothic"),local("Arial");size-adjust:94%;ascent-override:107%;descent-override:38%}
+
+:root{
+  --green:#083d27;        /* logo green */
+  --green-deep:#052a1b;
+  --green-mid:#0d5236;
+  --lime:#a6ce39;         /* logo lime */
+  --lime-text:#55700f;    /* lime family, readable on white */
+  --pp:#eceee5;           /* unprinted woven fabric */
+  --pp-line:#c9cfbf;
+  --ink:#0b261a;
+  --muted:#48594f;
+  --line:#cdd6cb;
+  --white:#fff;
+  --error:#a8321a;
+  --display:Jost,JostFallback,"Century Gothic",sans-serif;
+  --wa:#1b9e4b;           /* WhatsApp green, dark enough for a white icon */
+  --body:Hanken,system-ui,"Segoe UI",sans-serif;
+  --wrap:90rem;
+  --gut:clamp(1.25rem,4vw,3.5rem);
+  --sec:clamp(2.75rem,4.2vw,4.25rem);
+  --head:5rem;
+}
+
+/* 2 base ---------------------------------------------------- */
+*,*::before,*::after{box-sizing:border-box}
+/* Every size is in rem. Above 1792px wide the root size follows the window, so large
+   screens show the same layout, only bigger. The height part keeps ultrawide screens in check. */
+html{font-size:max(100%,min(100vw/112,100vh/53));scroll-padding-top:var(--head);-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:var(--white);color:var(--ink);font:400 1.0625rem/1.6 var(--body);overflow-x:clip}
+body.locked{overflow:hidden}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+img,svg,picture{display:block;max-width:100%}
+img{height:auto}
+a[href^=tel]{white-space:nowrap}
+a{color:inherit;text-underline-offset:.2em;text-decoration-thickness:.0625rem}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+address{font-style:normal}
+[hidden]{display:none!important}
+:focus-visible{outline:.1875rem solid var(--lime);outline-offset:.1875rem;box-shadow:0 0 0 .1875rem var(--green)}
+::selection{background:var(--lime);color:var(--green)}
+.wrap{width:100%;max-width:calc(var(--wrap) + 2*var(--gut));margin-inline:auto;padding-inline:var(--gut)}
+.skip{position:fixed;left:1rem;top:-5rem;z-index:100;background:var(--lime);color:var(--green);padding:.75rem 1.25rem;font-weight:600}
+.skip:focus{top:1rem}
+.defs{position:absolute}
+.vh{position:absolute;width:.0625rem;height:.0625rem;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.ic{width:1.15em;height:1.15em;flex:none}
+/* Sections below the first screen wait for their turn. site.js adds .laid to them one by one. */
+@media (scripting:enabled){main>section:nth-child(n+3):not(.laid){content-visibility:auto;contain-intrinsic-size:auto 60rem}}
+
+/* 3 type and buttons ---------------------------------------- */
+h2{font:500 clamp(2.625rem,5.5vw,5.375rem)/1 var(--display);letter-spacing:-.04em;text-wrap:balance}
+h3{font:500 1.375rem/1.25 var(--display)}
+h4{font:500 1.2rem/1.3 var(--display)}
+.lead{font-size:clamp(1.125rem,1.45vw,1.3rem);line-height:1.5}
+p{text-wrap:pretty}
+.note{font-size:.9rem;color:var(--muted)}
+.cta{display:flex;flex-wrap:wrap;align-items:center;gap:1.125rem 1.875rem}
+
+/* The round end of the button fills the whole shape on hover. */
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:space-between;gap:1rem;min-height:3.5rem;padding:.375rem .5rem .375rem 1.625rem;border-radius:2rem;font-weight:600;line-height:1.2;text-decoration:none;background:var(--lime);color:var(--green);white-space:nowrap;transition:color .3s}
+.btn::before{content:"";position:absolute;z-index:-1;right:.5rem;top:50%;width:2.5rem;height:2.5rem;margin-top:-1.25rem;border-radius:2rem;background:var(--green);transition:width .4s cubic-bezier(.2,.8,.2,1),height .4s cubic-bezier(.2,.8,.2,1),margin .4s cubic-bezier(.2,.8,.2,1),right .4s cubic-bezier(.2,.8,.2,1)}
+.btn .ic{width:2.5rem;height:1.375rem;color:var(--white)}
+.btn:hover{color:var(--white)}
+.btn:hover::before{right:0;width:100%;height:100%;margin-top:-1.75rem;top:1.75rem}
+.btn.dark{background:var(--green);color:var(--white)}
+.btn.dark::before{background:var(--lime)}
+.btn.dark .ic{color:var(--green)}
+.btn.dark:hover{color:var(--green)}
+.btn[disabled]{opacity:.6;cursor:progress}
+.lnk{display:inline-flex;align-items:center;gap:.625rem;min-height:2.75rem;font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.125rem}
+.lnk:hover{text-decoration-color:currentColor}
+
+/* 4 header -------------------------------------------------- */
+/* Clear over the first screen, white once the page moves or a menu opens.
+   html.on-dark: the first screen is dark at the moment, so logo and links turn white. */
+.site-header{position:fixed;inset:0 0 auto;z-index:40;transition:background-color .25s,color .4s}
+.on-dark .site-header:not(.stuck,:has(.open)){color:var(--white)}
+html:not(.js) .site-header{position:absolute}
+.site-header.stuck,.site-header:has(.open){background:var(--white);color:var(--ink);box-shadow:0 .0625rem var(--line)}
+.site-header>.wrap{display:flex;align-items:center;gap:1.5rem;height:var(--head)}
+.logo{flex:none;display:grid}
+.logo img{grid-area:1/1;width:auto;height:3.5rem;transition:opacity .25s}
+.lg-w,.on-dark .site-header:not(.stuck,:has(.open)) .lg-c{opacity:0}
+.on-dark .site-header:not(.stuck,:has(.open)) .lg-w{opacity:1}
+.hd-tel{display:inline-flex;align-items:center;gap:.5rem;min-height:3rem;font-weight:600;text-decoration:none}
+.hd-tel:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.125rem}
+.nav{margin-inline:auto}
+.nav>ul{display:flex;gap:clamp(1rem,2.2vw,2.25rem)}
+.nav>ul>li>a,.nav>ul>li>button{display:flex;align-items:center;gap:.25rem;min-height:3rem;font-size:1rem;font-weight:500;text-decoration:none;white-space:nowrap;background:linear-gradient(var(--lime),var(--lime)) 0 calc(100% - .5625rem)/0 .1875rem no-repeat;transition:background-size .25s}
+.nav>ul>li>a:hover,.nav>ul>li>button:hover,.nav button[aria-expanded=true]{background-size:100% .1875rem}
+.nav button .ic{width:1rem;transition:transform .2s}
+.nav button[aria-expanded=true] .ic{transform:rotate(180deg)}
+.hd-cta{min-height:3.25rem}
+.panel{position:absolute;color:var(--ink);visibility:hidden;opacity:0;transform:translateY(-.5rem);transition:opacity .2s,transform .2s,visibility .2s;background:var(--white);border-radius:0 0 1.75rem 1.75rem;box-shadow:0 1.75rem 3.125rem -1.25rem rgb(5 42 27/.35)}
+.has.open .panel,html:not(.js) .has:hover .panel,html:not(.js) .has:focus-within .panel{visibility:visible;opacity:1;transform:none}
+.mega{left:0;right:0;top:100%}
+.mega ul{max-width:calc(var(--wrap) + 2*var(--gut));margin:auto;padding:1.5rem calc(var(--gut) - .75rem) 1.75rem;display:grid;grid-template-columns:repeat(5,1fr);gap:.375rem .5rem}
+.mega a{border-radius:1rem;display:flex;gap:.875rem;align-items:center;height:100%;padding:.625rem .75rem;text-decoration:none;font-size:.9rem;line-height:1.35;color:var(--muted)}
+.mega a:hover{background:var(--pp)}
+.mega i{flex:none;width:3.5rem;height:3.75rem}
+.mega img{width:100%;height:100%;object-fit:contain}
+.mega b{display:block;margin-bottom:.125rem;color:var(--ink);font:500 1.0625rem/1.2 var(--display)}
+.burger{display:none;width:3rem;height:3rem;margin-left:auto;place-content:center;gap:.5625rem}
+.burger i{display:block;width:1.75rem;height:.1875rem;border-radius:1rem;background:currentColor}
+.x{position:relative;width:3rem;height:3rem;flex:none}
+.x::before,.x::after{content:"";position:absolute;left:.6875rem;top:1.375rem;width:1.625rem;height:.1875rem;background:currentColor;transform:rotate(45deg)}
+.x::after{transform:rotate(-45deg)}
+@media (max-width:1199px){
+  :root{--head:4.25rem}
+  .nav{display:none}
+  .burger{display:grid}
+  .hd-tel{margin-left:auto}
+  .burger{margin-left:0}
+  .logo img{height:3rem}
+}
+@media (max-width:799px){.hd-tel{display:none}.hd-cta{margin-left:auto}}
+@media (max-width:599px){.hd-cta{display:none}.burger{margin-left:auto}}
+
+/* 5 drawer -------------------------------------------------- */
+.drawer{position:fixed;inset:0;z-index:60}
+.drawer-bg{position:absolute;inset:0;background:rgb(5 42 27/.6);opacity:0;transition:opacity .3s}
+.drawer-in{position:absolute;inset:0 0 0 auto;width:min(26.25rem,100%);display:flex;flex-direction:column;background:var(--white);transform:translateX(100%);transition:transform .35s cubic-bezier(.2,.8,.2,1);overflow-y:auto;overscroll-behavior:contain;padding:.625rem 1.25rem 1.75rem}
+.drawer.show .drawer-bg{opacity:1}
+.drawer.show .drawer-in{transform:none}
+.drawer-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:.625rem}
+.drawer-top img{width:auto;height:3.125rem}
+.drawer li{border-bottom:.0625rem solid var(--line)}
+.drawer li a,.drawer summary{display:flex;align-items:center;justify-content:space-between;min-height:3.25rem;font:500 1.25rem/1.2 var(--display);text-decoration:none;list-style:none;cursor:pointer}
+.drawer summary::-webkit-details-marker{display:none}
+.drawer details[open] summary .ic{transform:rotate(180deg)}
+.drawer details ul{padding:0 0 .625rem 1rem;border-left:.1875rem solid var(--lime);margin-bottom:.75rem}
+.drawer details li{border:0}
+.drawer details a{min-height:2.75rem;font:400 1.05rem/1.3 var(--body)}
+.drawer .btn{margin:1.5rem 0 0}
+.dr-wa{align-self:center;min-height:3.25rem;margin-top:.5rem;text-decoration:none}
+.dr-wa .ic{color:var(--wa);width:1.5rem;height:1.5rem}
+
+/* 6 forms --------------------------------------------------- */
+.f{display:grid;gap:.375rem;align-content:start;min-width:0}
+label,legend{font-weight:600;font-size:1rem}
+label small{font-weight:400;font-size:.9rem;color:var(--muted)}
+input,select,textarea{width:100%;min-height:3.125rem;padding:.625rem .875rem;background:var(--white);border:.0625rem solid #7d8f84;border-radius:.625rem;font-size:1rem}
+textarea{resize:vertical}
+input:focus,select:focus,textarea:focus{outline:.1875rem solid var(--lime);outline-offset:0;border-color:var(--green);box-shadow:none}
+[aria-invalid=true]{border-color:var(--error)!important;border-width:.125rem!important}
+.err{color:var(--error);font-size:.95rem;font-weight:600}
+.hp{position:absolute;left:-9999px;width:.0625rem;height:.0625rem;overflow:hidden}
+
+/* 7 footer, mobile bar and fixed buttons -------------------- */
+.foot{background:var(--green-deep);color:#dbe6da;font-size:1rem}
+.ft-g{display:grid;grid-template-columns:1.5fr 1.1fr .9fr 1.5fr;gap:2.5rem clamp(2rem,5vw,5rem);padding-block:3.25rem 2rem}
+.ft-a img{width:12.5rem;margin-bottom:1.625rem}
+.foot h2{font:500 1.2rem/1.2 var(--display);letter-spacing:0;color:var(--white);margin-bottom:.875rem}
+.foot a{text-decoration:none}
+.foot li a{display:inline-block;padding:.3125rem 0}
+.foot a:hover{text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.125rem}
+.ft-c li,.ft-c li a{display:flex;gap:.875rem;align-items:flex-start}
+.ft-c li:first-child{margin-bottom:.5rem}
+.ft-c .ic{flex:none;width:1.375rem;height:1.375rem;margin-top:.125rem;color:var(--lime)}
+.ft-c small{display:block;font-size:.95rem;color:#b9cdbd}
+.dr-wa{display:inline-flex!important;align-items:center;gap:.625rem;font-weight:600}
+.ft-b{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem 3rem;align-items:start;padding-block:1.375rem 2rem;font-size:.95rem;box-shadow:inset 0 .0625rem #24543e}
+.ft-b p+p{color:#b9cdbd}
+.ft-b a{color:var(--white);font-weight:600;text-decoration:underline;text-decoration-color:var(--lime);text-decoration-thickness:.125rem}
+/* the name in outline. The tail of the y runs off the page on purpose. */
+.ft-w{overflow:hidden}
+.ft-w svg{width:min(100%,calc(100vw - var(--gut) - 5.5rem));overflow:hidden} /* stays clear of the fixed buttons */
+.ft-w text{font:600 200px var(--display);letter-spacing:-.035em;word-spacing:-.06em;fill:var(--green-deep);stroke:var(--white);stroke-width:3;stroke-linejoin:round;paint-order:stroke}
+.ft-w tspan{stroke:var(--lime)}
+.bar{display:none}
+/* WhatsApp and up/down buttons, always in the same corner */
+.fab{position:fixed;right:clamp(.75rem,1.2vw,1.75rem);bottom:clamp(1rem,2vw,1.75rem);z-index:30;display:grid;gap:.75rem;justify-items:center}
+.fab>*{display:grid;place-items:center;border-radius:50%;box-shadow:0 .5rem 1.25rem -.25rem rgb(2 22 13/.5);transition:transform .2s}
+.fab>:hover{transform:translateY(-.1875rem)}
+.fab-wa{width:3.5rem;height:3.5rem;background:var(--wa);color:var(--white);order:2}
+.fab-wa .ic{width:2rem;height:2rem}
+.fab-go{width:2.75rem;height:2.75rem;background:var(--white);color:var(--green);border:.0625rem solid var(--green)}
+.fab-go .ic{width:1.5rem;height:1.5rem;transform:rotate(90deg);transition:transform .3s}
+.fab-go.up .ic{transform:rotate(-90deg)}
+html:not(.js) .fab-go{display:none}
+body.locked .fab{visibility:hidden}
+@media (max-width:1099px){.ft-g{grid-template-columns:1fr 1fr}}
+@media (max-width:699px){
+  .ft-g{grid-template-columns:1fr 1fr;gap:2.25rem 1.25rem;padding-block:3.5rem 2.25rem}
+  .ft-a,.ft-c{grid-column:span 2}
+  .ft-a{order:-2}.ft-c{order:-1}
+  .ft-b{flex-direction:column}
+  .ft-w text{stroke-width:6}
+  .bar{position:fixed;inset:auto 0 0;z-index:30;display:grid;grid-template-columns:1fr 1.25fr 1.35fr;background:var(--green);color:var(--white);padding-bottom:env(safe-area-inset-bottom);}
+  .bar a{display:flex;align-items:center;justify-content:center;gap:.5rem;min-height:3.5rem;font-weight:600;text-decoration:none}
+  .bar a+a{border-left:.0625rem solid #2c6149}
+  .bar .q{background:var(--lime);color:var(--green)}
+  .foot{padding-bottom:3.5rem}
+  .fab{bottom:calc(4.25rem + env(safe-area-inset-bottom))}
+  .fab-wa{display:none}
+}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}

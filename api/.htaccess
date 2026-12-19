@@ -1,0 +1,4 @@
+# Only the two form endpoints are public.
+<FilesMatch "^(config.*|lib)\.php$">
+  Require all denied
+</FilesMatch>

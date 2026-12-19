@@ -1,0 +1,21 @@
+# Mail password and settings: never commit
+/api/config.php
+
+# Project notes, backups and the source brochure
+/docs/
+*.zip
+/Alexa-Polyfab-Brochure*.pdf
+
+# Left over from earlier versions, not used by the page
+/assets/js/scene.js
+/assets/images/range/
+/assets/images/photos/
+/assets/images/products/
+/assets/images/pack/group-*
+
+# Working files
+*.log
+node_modules/
+.vscode/
+.claude/
+Thumbs.db
