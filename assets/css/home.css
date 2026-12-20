@@ -46,6 +46,10 @@ main>section:not(.hero){position:relative;z-index:1}
 .say{font-size:clamp(2rem,3.5vw,3.6rem);line-height:1.12;letter-spacing:-.03em;text-wrap:pretty}
 .say span{transition:color .3s}
 .say .dim{color:#84948a}
+.ab-c .lnk{margin-top:.5rem;color:var(--ink)}
+.mf-n .lnk{margin-top:.25rem;font-size:1.0625rem;color:var(--white)}
+.q-t>.lnk{margin-top:1rem}
+.ex-h .lnk{margin:1rem 0 0 1.25rem}
 .ab-c{margin-bottom:.5rem;font-size:clamp(1.0625rem,1.2vw,1.2rem);line-height:1.6;color:var(--muted)}
 .grow{position:relative}
 .grow-in{position:relative;display:grid;align-items:end;overflow:hidden;color:var(--white);min-height:34rem;height:100vh;height:100svh}
