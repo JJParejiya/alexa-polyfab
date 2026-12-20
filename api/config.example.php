@@ -18,4 +18,13 @@ return [
 
     'rate_limit'    => 5,            // enquiries per visitor ...
     'rate_window'   => 600,          // ... in this many seconds
+
+    // Google reCAPTCHA. Off: the website sends nothing to Google. On: also change the
+    // Content-Security-Policy line in .htaccess, or browsers will block it.
+    'captcha_enabled'  => false,
+    'captcha_version'  => 'v3',      // 'v3' (invisible, gives a score) or 'v2' (checkbox)
+    'captcha_site_key'   => '',
+    'captcha_secret_key' => '',      // never put this key into HTML or JavaScript
+    'captcha_score'    => 0.5,       // v3 only: 0 is surely a robot, 1 is surely a person
+    'captcha_hosts'    => ['www.alexapolyfab.in', 'alexapolyfab.in', 'www.alexapolyfab.com', 'alexapolyfab.com'],
 ];

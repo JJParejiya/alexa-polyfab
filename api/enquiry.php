@@ -53,6 +53,16 @@ if (too_many($_SERVER['REMOTE_ADDR'] ?? '', (int) $config['rate_limit'], (int) $
     reply(429, ['ok' => false, 'message' => 'Too many enquiries from this connection. Try again in a few minutes. ' . CALL]);
 }
 
+if (!empty($config['captcha_enabled'])) {
+    $seen = captcha_check($config, clean($_POST['captcha'] ?? '', 4096));
+    if ($seen === 'down') {
+        reply(503, ['ok' => false, 'message' => 'Your enquiry was not sent because our spam check is not available. ' . CALL]);
+    }
+    if ($seen === 'refused') {
+        reply(403, ['ok' => false, 'message' => 'Our spam check did not accept this enquiry. Try once more. If it happens again: ' . lcfirst(CALL)]);
+    }
+}
+
 $ref = 'AP-' . gmdate('ymd') . '-' . strtoupper(bin2hex(random_bytes(2)));
 $rows = ['Name' => $in['name'], 'Phone' => $in['phone'], 'Email' => $in['email'], 'Product' => $in['product'], 'Message' => $in['message'],
     'Page' => $in['source'], 'Campaign' => $in['utm'], 'Received' => (new DateTime('now', new DateTimeZone('Asia/Kolkata')))->format('d M Y, h:i A') . ' IST'];

@@ -59,6 +59,51 @@ function too_many(string $ip, int $limit, int $window): bool
     return $blocked;
 }
 
+/**
+ * Asks Google whether the reCAPTCHA answer is real.
+ * 'ok': a person. 'refused': no answer, a wrong one or a low score.
+ * 'down': no check was possible. The enquiry must not be accepted in that case either.
+ */
+function captcha_check(array $c, string $answer): string
+{
+    if (empty($c['captcha_site_key']) || empty($c['captcha_secret_key']) || empty($c['captcha_hosts'])) {
+        error_log('[alexa-polyfab] reCAPTCHA is on, but a key or the list of hosts is missing in config.php');
+        return 'down';
+    }
+    if ($answer === '') {
+        return 'refused';
+    }
+    $url = $c['captcha_verify_url'] ?? 'https://www.google.com/recaptcha/api/siteverify';
+    $body = http_build_query(['secret' => $c['captcha_secret_key'], 'response' => $answer]);
+    if (function_exists('curl_init')) {
+        $h = curl_init($url);
+        curl_setopt_array($h, [CURLOPT_POST => true, CURLOPT_POSTFIELDS => $body, CURLOPT_RETURNTRANSFER => true, CURLOPT_CONNECTTIMEOUT => 4, CURLOPT_TIMEOUT => 8]);
+        $raw = curl_exec($h);
+        $why = curl_error($h);
+    } else {
+        $raw = @file_get_contents($url, false, stream_context_create(['http' => ['method' => 'POST', 'header' => 'Content-Type: application/x-www-form-urlencoded', 'content' => $body, 'timeout' => 8]]));
+        $why = 'no connection';
+    }
+    $out = is_string($raw) ? json_decode($raw, true) : null;
+    if (!is_array($out) || !isset($out['success'])) {
+        error_log("[alexa-polyfab] reCAPTCHA gave no answer: $why");
+        return 'down';
+    }
+    $codes = (array) ($out['error-codes'] ?? []);
+    if (array_intersect($codes, ['missing-input-secret', 'invalid-input-secret', 'bad-request'])) {
+        error_log('[alexa-polyfab] reCAPTCHA refused the keys: ' . implode(', ', array_map('strval', $codes)));
+        return 'down';
+    }
+    if ($out['success'] !== true || !in_array($out['hostname'] ?? '', $c['captcha_hosts'], true)) {
+        return 'refused';
+    }
+    if (($c['captcha_version'] ?? 'v3') === 'v3') {
+        $good = ($out['action'] ?? '') === 'enquiry' && is_numeric($out['score'] ?? null) && (float) $out['score'] >= (float) ($c['captcha_score'] ?? 0.5);
+        return $good ? 'ok' : 'refused';
+    }
+    return 'ok';
+}
+
 /** Minimal SMTP client. Throws RuntimeException unless the server accepts the message. */
 function smtp_send(array $c, string $subject, string $html, string $text, string $replyTo, string $replyName): void
 {

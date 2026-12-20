@@ -56,7 +56,31 @@
 
   let started = false;
   let token;
-  const getToken = () => (token = token || fetch('api/form-token.php', { credentials: 'same-origin' }).then((r) => r.json()).then((j) => j.token));
+  const getToken = () => (token = token || fetch('api/form-token.php', { credentials: 'same-origin' }).then((r) => r.json()).then((j) => { if (j.captcha) captcha(j.captcha); return j.token; }));
+
+  /* Google reCAPTCHA: loaded only when the server says that it is switched on */
+  let robot;
+  const captcha = ({ key, version }) => {
+    robot = robot || new Promise((done, fail) => {
+      const box = document.createElement('div');
+      box.className = 'cap';
+      button.before(box);
+      const s = document.createElement('script');
+      s.src = 'https://www.google.com/recaptcha/api.js?render=explicit';
+      s.onerror = fail;
+      s.onload = () => window.grecaptcha.ready(() => {
+        try {
+          const id = window.grecaptcha.render(box, version === 'v2' ? { sitekey: key } : { sitekey: key, size: 'invisible', badge: 'inline' });
+          done({
+            answer: () => (version === 'v2' ? window.grecaptcha.getResponse(id) : window.grecaptcha.execute(id, { action: 'enquiry' })),
+            again: () => version === 'v2' && window.grecaptcha.reset(id),
+          });
+        } catch (err) { fail(err); }
+      });
+      document.head.append(s);
+    });
+    robot.catch(() => {});
+  };
   form.addEventListener('focusin', () => {
     if (started) return;
     started = true;
@@ -79,7 +103,13 @@
     say('');
     try {
       el.token.value = await getToken();
-      const res = await fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json' } });
+      const body = new FormData(form);
+      if (robot) {
+        const answer = await (await robot).answer();
+        if (!answer) { busy(false); say('Tick the box “I’m not a robot”.', true); return; }
+        body.append('captcha', answer);
+      }
+      const res = await fetch(form.action, { method: 'POST', body, credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const out = await res.json();
       if (!out.ok) throw Object.assign(new Error(out.message || ''), { shown: true, fields: out.fields });
       // The next page shows the reference and counts the enquiry. Nothing personal is passed on.
@@ -88,6 +118,7 @@
     } catch (err) {
       busy(false);
       token = null; // each token works once
+      if (robot) robot.then((r) => r.again(), () => { robot = null; $('.cap', form)?.remove(); });
       (err.fields || []).forEach((n) => valid[n] && check(n));
       say(err.shown && err.message ? err.message : `Your enquiry was not sent. ${call}`, true);
       track('form_error', { fields: 'server' });

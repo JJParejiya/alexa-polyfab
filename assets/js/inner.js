@@ -22,6 +22,10 @@
     } catch { /* storage can be blocked; the page is complete without it */ }
   }
 
+  /* a product page was opened */
+  const item = $('[data-item]');
+  if (item) track('view_item', { item_id: item.dataset.item, item_name: $('[aria-current=page]', item).textContent });
+
   /* 2 product filter */
   const bar = $('[data-filter]');
   if (bar) {

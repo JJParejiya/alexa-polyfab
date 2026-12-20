@@ -97,7 +97,7 @@
 /* 6 comparison tables --------------------------------------- */
 .cmp{padding-block:var(--sec);background:var(--white)}
 .cmp .lead{margin-top:1rem;max-width:38em}
-.tbl{margin-top:clamp(1.5rem,2.6vw,2.5rem);overflow-x:auto;border-radius:1.25rem}
+.tbl{position:relative;margin-top:clamp(1.5rem,2.6vw,2.5rem);overflow-x:auto;border-radius:1.25rem}
 .tbl table{width:100%;border-collapse:collapse;text-align:left;line-height:1.4}
 .tbl :is(th,td){padding:1rem 1.25rem;vertical-align:top;border-bottom:.0625rem solid var(--line)}
 .tbl thead th{font:500 1.2rem/1.25 var(--display);background:#eff2e8;border:0}

@@ -116,6 +116,9 @@
     const want = new URLSearchParams(location.search).get('product');
     const start = want && /^[a-z]+$/.test(want) && $(`[data-id="${want}"]`, form);
     if (start) start.checked = true;
+    // the fabric calculator passes its values on as a note
+    const note = new URLSearchParams(location.search).get('note');
+    if (note) el.note.value = note.slice(0, 300);
     form.addEventListener('input', fill);
     addEventListener('pageshow', fill);
     fill();

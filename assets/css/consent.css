@@ -1,0 +1,18 @@
+/* Cookie question. Loaded only when a statistics or advertising tool is set up. */
+.ck{position:fixed;inset:auto auto 1.25rem 1.25rem;z-index:60;width:min(27rem,calc(100vw - 2.5rem));max-height:calc(100vh - 2.5rem);margin:0;padding:1.5rem 1.625rem 1.625rem;overflow:auto;border:0;border-radius:1.5rem;background:var(--white);color:var(--ink);box-shadow:0 1.75rem 4rem -1rem rgb(5 42 27/.55),0 0 0 .0625rem var(--line)}
+.ck:modal{inset:0;margin:auto}
+.ck::backdrop{background:rgb(5 42 27/.6)}
+.ck h2{font:500 1.5rem/1.15 var(--display);letter-spacing:-.02em}
+.ck p{margin-top:.625rem;font-size:1rem;line-height:1.5}
+.ck-g{display:grid;margin-top:1rem}
+.ck-g[hidden]{display:none}
+.ck-g label{display:flex;gap:.875rem;padding-block:.75rem;border-top:.0625rem solid var(--line);cursor:pointer}
+.ck-g input{flex:none;width:1.5rem;height:1.5rem;margin-top:.125rem;accent-color:var(--green)}
+.ck-g b{display:block}
+.ck-b{display:grid;grid-template-columns:1fr 1fr;gap:.625rem;margin-top:1.125rem}
+/* Accept and Reject look the same, so neither is pushed. */
+.ck-b button{min-height:3rem;border-radius:2rem;background:var(--green);color:var(--white);font-weight:600}
+.ck-b button:hover{background:var(--green-mid)}
+.ck-b button:last-child{grid-column:1/-1;background:none;color:var(--ink);box-shadow:inset 0 0 0 .125rem var(--green)}
+.ck-b button:last-child:hover{background:var(--pp)}
+@media (max-width:699px){.ck{inset:auto 0 0;width:100%;max-width:none;border-radius:1.5rem 1.5rem 0 0}}

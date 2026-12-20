@@ -1,0 +1,33 @@
+# Alexa Polyfab. This file asks robots politely. It does not protect anything.
+
+# Everyone, including search engines
+User-agent: *
+Disallow: /api/
+Disallow: /docs/
+
+# Robots that fetch pages for the answers of AI search and chat.
+# They can show the website as a source. To stop them, change "Allow" to "Disallow".
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+Allow: /
+Disallow: /api/
+Disallow: /docs/
+
+# Robots that collect texts to train AI models. This is a separate choice.
+# To stop them, change "Allow" to "Disallow".
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+User-agent: Bytespider
+Allow: /
+Disallow: /api/
+Disallow: /docs/
+
+Sitemap: https://www.alexapolyfab.in/sitemap.xml

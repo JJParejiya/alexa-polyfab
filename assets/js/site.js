@@ -179,9 +179,13 @@
 
   /* small things */
   $$('[data-year]').forEach((y) => { y.textContent = new Date().getFullYear(); });
+  const goods = new Map($$('#pn-mega li a').map((a) => [a.getAttribute('href'), $('b', a).textContent]));
   document.addEventListener('click', (e) => {
     const el = e.target.closest('[data-ev]');
     if (el) AP.track(el.dataset.ev, { product: el.dataset.product || undefined });
+    const a = e.target.closest('a[href$=".html"]');
+    const name = a && goods.get(a.getAttribute('href'));
+    if (name) AP.track('select_item', { item_name: name, item_list_name: a.closest('header, .drawer') ? 'menu' : a.closest('footer') ? 'footer' : 'page' });
   });
   let deepest = 0;
   addEventListener('scroll', () => {

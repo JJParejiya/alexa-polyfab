@@ -1,6 +1,24 @@
 Options -Indexes
 DirectoryIndex index.html
 
+# An address that does not exist. Pages use relative links, so an old or mistyped address
+# with a folder in it (/shop/bags) still has to find the styles and the menu links.
+ErrorDocument 404 /404.html
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # The folder this website is in: "/" on the live domain.
+  RewriteCond %{REQUEST_URI}::$0 ^(.*/)(.*)::\2$
+  RewriteRule ^.*$ - [E=BASE:%1]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^.+/(assets/.+|favicon\.ico|favicon-[0-9x]+\.png|apple-touch-icon\.png|site\.webmanifest)$ %{ENV:BASE}$1 [R=302,L]
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteRule ^(?!api/|docs/).+/([a-z0-9-]+\.html)$ %{ENV:BASE}$1 [R=302,L]
+
+  # Switch these on after the HTTPS certificate works.
+  # RewriteCond %{HTTPS} off
+  # RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+</IfModule>
+
 # Project notes and the source brochure are not part of the website.
 RedirectMatch 404 ^.*/docs(/|$)
 RedirectMatch 404 ^.*/\.git
@@ -36,5 +54,12 @@ AddType application/manifest+json .webmanifest
   Header always set X-Frame-Options "SAMEORIGIN"
   Header always set Referrer-Policy "strict-origin-when-cross-origin"
   Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+
+  # Content-Security-Policy: which addresses a page may load from. Keep exactly one line active.
+  # 1 nothing from outside (no reCAPTCHA, no statistics)
   Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # 2 with Google reCAPTCHA (captcha_enabled in api/config.php)
+  # Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/; connect-src 'self' https://www.google.com/recaptcha/; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
+  # 3 with reCAPTCHA, Google Analytics, Tag Manager, Google Ads, Clarity and Meta Pixel (IDs in assets/js/analytics.js)
+  # Header always set Content-Security-Policy "default-src 'self'; img-src 'self' data: https://*.google-analytics.com https://*.googletagmanager.com https://www.google.com https://www.google.co.in https://googleads.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://www.facebook.com; style-src 'self' 'unsafe-inline'; script-src 'self' https://www.google.com/recaptcha/ https://www.gstatic.com/recaptcha/ https://*.googletagmanager.com https://www.googleadservices.com https://googleads.g.doubleclick.net https://*.clarity.ms https://connect.facebook.net; connect-src 'self' https://www.google.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com https://googleads.g.doubleclick.net https://*.clarity.ms https://c.bing.com https://www.facebook.com; frame-src https://www.google.com/recaptcha/ https://recaptcha.google.com/recaptcha/ https://td.doubleclick.net https://www.googletagmanager.com; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://www.facebook.com; frame-ancestors 'self'"
 </IfModule>

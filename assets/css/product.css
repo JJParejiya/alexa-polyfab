@@ -211,3 +211,10 @@
   .dim{font-size:.8rem}
   .dim .d-l{left:2%;width:27%}
 }
+
+/* industries that use this product --------------------------- */
+.u-i{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:clamp(1.5rem,2.5vw,2.25rem)}
+.u-i a{display:inline-flex;align-items:center;gap:.875rem;min-height:3.75rem;padding:.4375rem 1.375rem .4375rem .4375rem;border-radius:3rem;background:var(--green-mid,#0d5236);font-weight:600;text-decoration:none;transition:background .25s}
+.u-i a:hover{background:var(--white);color:var(--ink)}
+.u-i img{width:4.5rem;height:2.875rem;border-radius:2rem;object-fit:cover}
+.u-i .ic{width:1.125rem}

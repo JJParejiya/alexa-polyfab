@@ -6,17 +6,12 @@
   const root = document.documentElement;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
-  /* 1 product sheets: native popovers, so the cards work without this file.
-     Menu and industry links go to the product and open its sheet as well. */
-  $$('[data-spec]').forEach((a) => a.addEventListener('click', () => {
-    const sheet = $('#p-' + a.dataset.spec);
-    if (sheet.showPopover) setTimeout(() => sheet.showPopover(), calm ? 0 : 420);
-  }));
+  /* 1 product sheets: native popovers, so the cards work without this file */
   $$('.sheet').forEach((s) => {
     s.addEventListener('toggle', (e) => {
       const open = e.newState === 'open';
       document.body.classList.toggle('locked', open);
-      if (open) { $('.s-t', s).scrollTop = 0; track('view_item', { product: s.id.slice(2) }); }
+      if (open) { $('.s-t', s).scrollTop = 0; track('view_item', { item_id: s.id.slice(2), item_name: $('h2', s).textContent }); }
     });
     $$('a', s).forEach((a) => a.addEventListener('click', () => s.hidePopover()));
   });
@@ -183,7 +178,7 @@
       gsap.to(peek, { scale: 1, autoAlpha: 1, duration: 0.4, ease: 'back.out(1.6)', overwrite: 'auto' });
     });
     list.addEventListener('pointerleave', () => gsap.to(peek, { scale: 0.6, autoAlpha: 0, duration: 0.25, overwrite: 'auto' }));
-    $$('a', list).forEach((a) => a.addEventListener('pointerenter', () => $$('div', peek).forEach((d) => d.classList.toggle('on', d.dataset.id === a.dataset.spec))));
+    $$('a', list).forEach((a) => a.addEventListener('pointerenter', () => $$('div', peek).forEach((d) => d.classList.toggle('on', d.dataset.id === a.dataset.peek))));
   };
 
   /* 5 scroll motion. Nothing is hidden before GSAP is here, so the page also works without it. */
