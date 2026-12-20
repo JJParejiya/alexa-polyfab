@@ -2,7 +2,7 @@
    1 product sheets  2 hero  3 build your bag  4 industries  5 scroll motion */
 (() => {
   'use strict';
-  const { $, $$, calm, inView, once, motion, track } = window.AP;
+  const { $, $$, calm, inView, once, motion, split, track } = window.AP;
   const root = document.documentElement;
   const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
 
@@ -186,30 +186,11 @@
     $$('a', list).forEach((a) => a.addEventListener('pointerenter', () => $$('div', peek).forEach((d) => d.classList.toggle('on', d.dataset.id === a.dataset.spec))));
   };
 
-  /* Start lazy pictures about one screen before their section arrives. */
-  addEventListener('load', () => {
-    const near = new IntersectionObserver((es) => es.forEach((e) => {
-      if (!e.isIntersecting) return;
-      near.unobserve(e.target);
-      $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; });
-    }), { rootMargin: '900px 0px' });
-    $$('main > section').forEach((s) => near.observe(s));
-  });
-
   /* 5 scroll motion. Nothing is hidden before GSAP is here, so the page also works without it. */
   if (calm) return;
-  const split = (el) => {
-    el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="wd"><span>${w}</span></span>`).join(' ');
-    return $$('.wd > span', el);
-  };
   const below = (el) => el.getBoundingClientRect().top > innerHeight * 0.92;
 
   const scenes = () => {
-    /* The library measures from the top of the page. Smooth scrolling would keep it from
-       getting there in time, so it is off while it measures. Reading the value back makes the
-       browser apply it at once. */
-    ScrollTrigger.addEventListener('refreshInit', () => { root.style.scrollBehavior = 'auto'; return getComputedStyle(root).scrollBehavior; });
-    ScrollTrigger.addEventListener('refresh', () => requestAnimationFrame(() => { root.style.scrollBehavior = ''; }));
     const mm = gsap.matchMedia();
     const st = (trigger, start, end, scrub = true) => ({ trigger, start, end, scrub });
 
@@ -245,7 +226,8 @@
     /* cards come up one after another, the product a little later than its ground */
     $$('.card').filter(below).forEach((c, i) => {
       const tl = gsap.timeline({ scrollTrigger: { trigger: c, start: 'top 92%' } });
-      tl.from(c, { y: 70, autoAlpha: 0, duration: 0.8, ease: 'power3.out', delay: (i % 3) * 0.08, clearProps: 'all' });
+      // the card itself does not move, so a link straight to it stops at the right height
+      tl.fromTo(c, { clipPath: 'inset(20% 0% 0% 0% round 28px)', autoAlpha: 0 }, { clipPath: 'inset(0% 0% 0% 0% round 28px)', autoAlpha: 1, duration: 0.8, ease: 'power3.out', delay: (i % 3) * 0.08, clearProps: 'all' });
       if (c.id !== 'item-rolls') tl.from($('picture', c), { y: 60, duration: 0.9, ease: 'power3.out', clearProps: 'all' }, '<.1');
     });
 
@@ -301,17 +283,6 @@
 
     /* Some scenes make their section taller, so everything is measured once more at the end. */
     ScrollTrigger.refresh();
-
-    /* Opening an answer or a late picture changes the heights below. */
-    let height = document.body.offsetHeight;
-    let timer;
-    new ResizeObserver(() => {
-      const h = document.body.offsetHeight;
-      if (h === height) return;
-      height = h;
-      clearTimeout(timer);
-      timer = setTimeout(() => ScrollTrigger.refresh(), 200);
-    }).observe(document.body);
   };
   /* tapes that close: odd ones come from above, even ones from below */
   function clipIn(p) {

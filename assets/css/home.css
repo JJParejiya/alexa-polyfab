@@ -1,19 +1,6 @@
 /* Alexa Polyfab: home page
-   1 tones  2 hero  3 about  4 products  5 how it is made
-   7 build your bag  8 industries  9 quality  10 exports  11 questions
-   12 enquiry  13 product sheets  14 smaller screens */
-
-/* 1 tones: the ground each product stands on ---------------- */
-.t-sacks{--bg:#dfe6cf;--fl:#c9d3b4}
-.t-bopp{--bg:#eedcaa;--fl:#dec88c}
-.t-valve{--bg:#cfdad6;--fl:#b5c4bf}
-.t-leno{--bg:#f4cdb6;--fl:#e5b094}
-.t-fibc{--bg:#0f5b3d;--fl:#0a4830;--on:#fff}
-.t-box{--bg:#b5d84f;--fl:#9dc534}
-.t-courier{--bg:#e4e8d9;--fl:#cdd4bd}
-.t-cement{--bg:#d9d8cf;--fl:#c3c1b5}
-.t-liner{--bg:#dcdfea;--fl:#c5c9d9}
-.t-rolls{--bg:#22302a;--fl:#22302a;--on:#fff}
+   2 hero  3 about  4 products  5 how it is made  7 build your bag
+   8 industries  9 quality  10 exports  13 product sheets  14 smaller screens */
 
 /* 2 hero ---------------------------------------------------- */
 .hero{--col:min(100vw - 2*var(--gut),var(--wrap));position:sticky;top:0;z-index:0;height:max(100vh,35rem);height:max(100svh,35rem);overflow:hidden;isolation:isolate;color:var(--ink)}
@@ -233,42 +220,6 @@ main>section:not(.hero){position:relative;z-index:1}
 .home-port circle{fill:var(--lime)}
 .home-port circle:first-child{opacity:.35}
 
-/* 11 questions ---------------------------------------------- */
-.faq{padding-block:var(--sec);background:var(--white)}
-.faq .wrap{display:grid;grid-template-columns:.8fr 1fr;gap:2rem clamp(2rem,6vw,6rem);align-items:start}
-.fq-h{position:sticky;top:calc(var(--head) + 2rem)}
-.fq-h p{margin-top:1.25rem;max-width:22em}
-.fq-i{margin-top:1.75rem}
-.fq-i img{width:100%;height:17rem;object-fit:cover;object-position:50% 70%;border-radius:1.75rem}
-.fq-h a{font-weight:600}
-.faq details{border-top:.0625rem solid var(--line)}
-.faq details:last-child{border-bottom:.0625rem solid var(--line)}
-.faq summary{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;min-height:4.75rem;padding-block:1rem;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary i{position:relative;flex:none;width:2.25rem;height:2.25rem;border-radius:50%;background:#eff2e8;transition:background-color .25s}
-.faq summary i::before,.faq summary i::after{content:"";position:absolute;left:.625rem;top:1.0625rem;width:1rem;height:.125rem;background:var(--green);transition:transform .25s}
-.faq summary i::after{transform:rotate(90deg)}
-.faq [open] summary i{background:var(--lime)}
-.faq [open] summary i::after{transform:none}
-.faq details p{padding:0 4rem 1.75rem 0;max-width:42em}
-
-/* 12 enquiry ------------------------------------------------ */
-.contact{padding-top:var(--sec);background:linear-gradient(transparent calc(100% - 4.5rem),#b9d262 0),#cbe07f;overflow:hidden}
-.contact .wrap{display:grid;grid-template:auto 1fr auto/minmax(0,1fr) minmax(0,min(38rem,46vw));gap:1.75rem clamp(2rem,6vw,6rem);align-items:start}
-.ct-l .lead{margin-top:1.25rem;max-width:26em}
-.enq{grid-area:1/2/3/3;padding:clamp(1.25rem,2.6vw,2.5rem);background:var(--white);border-radius:1.75rem}
-.enq input,.enq select,.enq textarea{border-radius:.75rem}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:1.125rem 1.25rem}
-.wide{grid-column:1/-1}
-.sub{display:flex;flex-wrap:wrap;align-items:center;gap:1rem 1.75rem;margin-top:1.375rem}
-.status:not(:empty){margin-top:1.25rem;padding:.875rem 1.125rem;border-radius:.75rem;background:#eaf3d3;font-weight:600}
-.status.bad{background:#fbe9e3;color:#7d2411}
-/* big bags stand under the text, small ones under the form, so nothing is covered */
-.group{display:contents}
-.group img{display:block;width:100%;height:auto}
-.pk-l{grid-area:2/1/4/2;align-self:end;margin-right:calc(clamp(2rem,6vw,6rem)*-.6);padding-bottom:1rem}
-.pk-r{grid-area:3/2;align-self:end;padding-bottom:1rem}
-
 /* 13 product sheets ----------------------------------------- */
 .sheet{position:fixed;inset:0;margin:auto;width:min(66rem,calc(100vw - 3rem));height:min(43rem,calc(100dvh - 3rem));padding:0;border:0;border-radius:1.75rem;overflow:hidden;background:var(--white);color:var(--ink);box-shadow:0 2.5rem 6.25rem -1.25rem rgb(2 22 13/.6)}
 .sheet:popover-open{display:grid;grid-template-columns:1fr 1.15fr}
@@ -292,10 +243,6 @@ main>section:not(.hero){position:relative;z-index:1}
   .sheet:popover-open,.sheet:popover-open::backdrop{opacity:1;transform:none}
   @starting-style{.sheet:popover-open,.sheet:popover-open::backdrop{opacity:0}.sheet:popover-open{transform:translateY(2rem)}}
 }
-
-/* words that rise one after another; site content stays readable without it */
-.wd{display:inline-block;overflow:clip;overflow-clip-margin:.04em;padding-bottom:.14em;margin-bottom:-.14em}
-.wd>span{display:inline-block}
 
 /* 14 smaller screens ---------------------------------------- */
 @media (max-height:559px) and (min-width:700px){.hero{position:relative}}
@@ -324,16 +271,10 @@ main>section:not(.hero){position:relative;z-index:1}
   .in-u{font-size:1rem}
   .inds a>img{display:block;grid-area:1/2/4/3;width:5.5rem;height:5.5rem;object-fit:contain}
   .peek{display:none}
-  .qual .wrap,.faq .wrap,.contact .wrap{grid-template-columns:minmax(0,1fr)}
+  .qual .wrap{grid-template-columns:minmax(0,1fr)}
   .q-i{height:min(34rem,110vw)}
   .cert{right:1rem}
-  .fq-h{position:static}
-  .fq-i{display:none}
   .ab-t{grid-template-columns:minmax(0,1fr)}
-  .contact .wrap{grid-template-rows:none}
-  .enq{grid-area:auto}
-  .group{display:grid;grid-template-columns:1.16fr 1fr;gap:1rem;align-items:end}
-  .pk-l,.pk-r{grid-area:auto;margin:0}
   .sheet:popover-open{grid-template-columns:1fr 1.7fr}
   .s-t{padding-inline:2rem}
   .s-t .cta{gap:.5rem 1.25rem}
@@ -365,9 +306,6 @@ main>section:not(.hero){position:relative;z-index:1}
   .ex-map svg{inset:0 auto auto 0}
   .port text{font-size:26px}
   .home-port text{font-size:29px;text-anchor:end;transform:translate(26px,-18px)}
-  .grid,.group{grid-template-columns:minmax(0,1fr)}
-  .pk-r{display:none}
-  .faq details p{padding-right:0}
   .sheet{inset:auto 0 0;width:100%;height:auto;max-height:88dvh;overflow-y:auto;border-radius:1.5rem 1.5rem 0 0}
   .sheet:popover-open{display:block}
   .s-p{height:15rem}

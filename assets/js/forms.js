@@ -82,18 +82,17 @@
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), credentials: 'same-origin', headers: { Accept: 'application/json' } });
       const out = await res.json();
       if (!out.ok) throw Object.assign(new Error(out.message || ''), { shown: true, fields: out.fields });
-      form.classList.add('done');
-      say(`Thank you. Your enquiry has been sent. Reference ${out.ref}.`);
-      status.tabIndex = -1;
-      status.focus();
-      track('generate_lead', { product: el.product.value });
+      // The next page shows the reference and counts the enquiry. Nothing personal is passed on.
+      try { sessionStorage.setItem('ap_sent', JSON.stringify({ ref: out.ref, product: el.product.value })); } catch { /* the page works without it */ }
+      location.assign('thank-you.html');
     } catch (err) {
+      busy(false);
       token = null; // each token works once
       (err.fields || []).forEach((n) => valid[n] && check(n));
       say(err.shown && err.message ? err.message : `Your enquiry was not sent. ${call}`, true);
       track('form_error', { fields: 'server' });
-    } finally {
-      busy(false);
     }
   });
+  // Coming back with the browser's Back button: start with a fresh form.
+  addEventListener('pageshow', (e) => { if (e.persisted && button.disabled) { form.reset(); token = null; busy(false); } });
 })();

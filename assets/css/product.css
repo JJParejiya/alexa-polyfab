@@ -1,0 +1,222 @@
+/* Alexa Polyfab: product pages. Scroll scenes, drawings and close-ups.
+   1 shared  2 rolls  3 sacks  4 valve  5 leno  6 jumbo  7 box
+   8 courier  9 cement  10 liner  11 options and close-ups  12 smaller screens
+
+   A scene has four steps. inner.js moves --s1 to --s4 from 0 to 1 while the page scrolls.
+   Without motion they stay at 1, so every scene must also look right when it is finished. */
+
+/* 1 shared --------------------------------------------------- */
+.film{color:var(--on,inherit)}
+.sn{--ar:1;--s1:1;--s2:1;--s3:1;--s4:1;aspect-ratio:var(--ar);width:min(100%,34rem)}
+.sn>*,.in>*{position:absolute}
+.sn .in{inset:0;overflow:hidden;border-radius:2rem}
+.sn svg{overflow:visible;max-width:none}
+.sn .all{position:absolute;inset:0}
+.cnt{z-index:3;left:0;top:0;font:500 clamp(1.75rem,4.4vw,4rem)/1 var(--display);letter-spacing:-.04em;white-space:nowrap}
+.p-i.ph{right:0;bottom:0;width:54%;height:100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 46%);mask-image:linear-gradient(90deg,transparent,#000 46%)}
+.p-i.ph img{object-fit:cover;object-position:60% 50%}
+:is(.t-rolls,.t-fibc) .st li{border-color:rgb(255 255 255/.3)}
+.driven:is(.t-rolls,.t-fibc) .st .on{border-top-color:var(--lime);box-shadow:inset 0 .125rem var(--lime)}
+.rel .t-rolls::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(transparent 40%,rgb(20 30 26/.85) 74%)}
+.rel .t-rolls img{inset:0;width:100%;height:100%;object-fit:cover}
+.rel .t-rolls picture{z-index:-2}
+
+/* 2 rolls: the fabric gets wider, is laminated, shows its colours and is wound up */
+.rl-r{left:5%;top:17%;width:90%;fill:none;stroke:#8fa398;stroke-width:1.5}
+.rl-b{left:50%;top:25%;width:calc((.222 + .778*var(--s1))*90%);height:72%;transform:translateX(-50%)}
+.rl-b>*{position:absolute}
+.rl-c{left:-1.1rem;right:-1.1rem;top:9%;height:8%;border-radius:.375rem;background:linear-gradient(#c79a66,#8c6236)}
+.rl-w{inset:13% 0 0;overflow:hidden}
+.rl-s{position:absolute;inset:0;background:linear-gradient(rgb(20 30 26/.5),transparent 16%),url(../images/detail/weave.svg) 50% 0/1.25rem;transform:translateY(calc(var(--s4)*-46%))}
+.rl-s i{position:absolute;inset:0 66.6% 0 0;background:#e6d7a5;mix-blend-mode:multiply;clip-path:inset(0 0 calc((1 - clamp(0,var(--s3)*2,1))*100%))}
+.rl-s i+i{display:none}
+.rl-s i+i+i{display:block;inset:0 0 0 66.6%;background:#8cc63f;clip-path:inset(0 0 calc((1 - clamp(0,var(--s3)*2 - 1,1))*100%))}
+.rl-s b{position:absolute;inset:0;background:linear-gradient(112deg,rgb(255 255 255/.16) 12%,rgb(255 255 255/.8) 26%,rgb(255 255 255/.2) 37%,rgb(255 255 255/.16) 58%,rgb(255 255 255/.55) 68%,rgb(255 255 255/.16) 78%);border-bottom:.1875rem solid var(--lime);clip-path:inset(0 0 calc((1 - var(--s2))*100%))}
+.rl-t{inset:0 0 auto;height:26%;border-radius:.5rem;background:linear-gradient(#8d968a,#fff 30%,#f1f3ea 48%,#c3c9ba 74%,#6f7b70),url(../images/detail/weave.svg);background-blend-mode:multiply;transform:scaleY(calc(1 + .4*var(--s4)));transform-origin:50% 40%;box-shadow:0 .75rem 1.5rem rgb(0 0 0/.35)}
+
+/* 3 sacks: a camera goes down the sack, then steps back ------- */
+.sk{--ar:.86}
+.sk .in{background:linear-gradient(transparent 84%,#c9d3b4 84%),#f1f4e8}
+.sk-c{left:50%;top:0;width:250%;aspect-ratio:1400/1152;transform-origin:50% 0;transform:translate(-50%,calc((3 - 30*var(--s2) - 19*var(--s3) + 60*var(--s4))*1%)) scale(calc(1.12 - .12*var(--s1) - .6*var(--s4)))}
+.sk-c svg{position:absolute;inset:0;width:100%;height:100%;fill:none}
+.sk-1,.sk-3{stroke:#7fa61e;stroke-width:7;stroke-dasharray:1.4 1.1}
+.sk-1{clip-path:inset(-2rem calc((1 - var(--s1))*100%) -2rem 0);opacity:calc(1 - var(--s4))}
+.sk-3{clip-path:inset(-2rem calc((1 - var(--s3))*100%) -2rem 0);opacity:calc(1 - var(--s4))}
+.sk-2{opacity:calc(var(--s2)*(1 - var(--s4)))}
+.sk-2 path{stroke:var(--green);stroke-width:5}
+.sk-2 circle{--i:0;opacity:clamp(0,var(--s2)*9 - 2 - var(--i),1)}
+.sk-2 .i1{--i:1}.sk-2 .i2{--i:2}.sk-2 .i3{--i:3}.sk-2 .i4{--i:4}.sk-2 .i5{--i:5}
+
+/* 4 valve: one bag is filled and shut, eight more build a wall - */
+.vb-w{inset:0;transform-origin:44% 94%;transform:scale(calc(1 - .54*var(--s4)))}
+.vb-w::before{content:"";position:absolute;left:10%;right:calc(12% - 40%*var(--s4));bottom:2%;height:9%;background:radial-gradient(closest-side,rgb(30 52 44/.45),transparent);transform:scaleX(calc(1 + .9*var(--s4)))}
+.vb-m,.vb-o{position:absolute;left:16%;bottom:6%;width:62%;aspect-ratio:752/872}
+.vb-m{z-index:1}
+.vb-m svg{position:absolute;inset:0;width:100%;height:100%}
+.vb-o{--c:0;--r:0;--i:0;--t:clamp(0,(var(--s4) - .25 - var(--i)*.06)*4,1);transform:translate(calc(var(--c)*71.3%),calc(var(--r)*-85% - (1 - var(--t))*70%));opacity:clamp(0,var(--t)*2,1)}
+.vb-o.c0{--c:-1}.vb-o.c2{--c:1;z-index:2}
+.vb-o.r1{--r:1;z-index:4}.vb-o.r1.c0{z-index:3}.vb-o.r1.c2{z-index:5}
+.vb-o.r2{--r:2;z-index:7}.vb-o.r2.c0{z-index:6}.vb-o.r2.c2{z-index:8}
+.vb-o.n2{--i:1}.vb-o.n3{--i:2}.vb-o.n4{--i:3}.vb-o.n5{--i:4}.vb-o.n6{--i:5}.vb-o.n7{--i:6}.vb-o.n8{--i:7}
+.vb-f{opacity:calc(1 - var(--s3));mix-blend-mode:multiply}
+.vb-f path{fill:#a9bbb3}
+.vb-f g{transform:translateY(calc((1 - var(--s2))*770px))}
+.vb-a{fill:#7d968c;opacity:calc(4*var(--s2)*(1 - var(--s2)));transform:translateX(calc(var(--s2)*150px))}
+.vb-v{fill:none;stroke:#dde1d8;stroke-width:34;stroke-linecap:round;opacity:var(--s3)}
+.vb-s{--in:calc(var(--s1) - var(--s3));fill:none;stroke:#587268;stroke-width:46;opacity:clamp(0,var(--in)*3 - .9,1);transform:translate(calc((1 - var(--in))*-240px),calc((1 - var(--in))*152px))}
+.vb-s path+path{stroke:#a5bab1;stroke-width:11}
+
+/* 5 leno: the net is woven in a lens, then becomes a bag ------- */
+.ln{--ar:.92}
+.ln-b{left:0;bottom:0;width:66%;aspect-ratio:840/1222;opacity:var(--s4);transform:translateY(calc((1 - var(--s4))*10%))}
+.ln-l{right:0;bottom:2%;width:100%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:.5rem solid var(--white);background:#fdece1;box-shadow:0 1.25rem 2.5rem rgb(110 42 20/.3);transform-origin:100% 100%;transform:scale(calc(1 - .5*var(--s4)))}
+.ln-l svg{width:100%;height:100%}
+.ln-o{opacity:var(--s3)}
+.ln-x path{stroke:#cf4427;stroke-width:26}
+.ln-x .s{stroke:#ee8460;stroke-width:5}
+.ln-x .l{transform:translateX(calc((1 - var(--s1))*-330px))}
+.ln-x .r{transform:translateX(calc((1 - var(--s1))*330px))}
+.ln-w path{fill:none;stroke:#e6683f;stroke-width:14;stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--s2))*100)}
+.ln-w.b path{stroke:#9c3018}
+.ln-a path{fill:none;stroke:#fff;stroke-width:8;stroke-linecap:round;stroke-dasharray:44 34;opacity:calc(var(--s3)*.95)}
+.driven .ln-a path{animation:air 1.6s linear infinite}
+@keyframes air{to{stroke-dashoffset:-78}}
+
+/* 6 jumbo: filled, lifted, moved, emptied ---------------------- */
+.fb .cnt{top:38%;color:var(--lime)}
+.fb-g{left:45%;bottom:4%;width:54%;aspect-ratio:840/892;transform:translateY(calc(var(--s2)*-32%))}
+.fb-g>*{position:absolute;inset:0;width:100%;height:100%}
+.fb-i{transform-origin:50% 100%;transform:scale(calc(1.04 - .04*var(--s1)),calc(.84 + .16*var(--s1)))}
+.fb-h{fill:none;stroke:#dfe9d0;stroke-width:9;stroke-linejoin:round;opacity:clamp(0,var(--s2)*4,1);transform:translateY(calc((1 - clamp(0,var(--s2)*2.5,1))*-14%))}
+.fb-h .k{stroke:var(--lime);stroke-width:16;stroke-linecap:round}
+.fb-d{fill:#dfe3d6;opacity:clamp(0,var(--s4)*4,1)}
+.fb-t{left:22%;top:0;width:100%;height:100%;fill:#7fa090;opacity:calc(1 - var(--s2));transform:translateY(calc(var(--s2)*-30%))}
+.fb-t .m{fill:var(--lime)}
+.fb-p{left:22%;top:0;width:100%;height:100%;fill:#e3cf9a}
+.fb-p .c{transform-origin:300px 592px;transform:scale(var(--s4))}
+.fb-p .s{opacity:clamp(0,var(--s4)*5,1)}
+.fb{isolation:isolate}
+.fb::after{content:"";z-index:-1;position:absolute;left:44%;bottom:0;width:56%;height:7%;background:radial-gradient(closest-side,rgb(2 24 14/.6),transparent);opacity:calc(1 - .45*var(--s2))}
+.fb-n{left:0;bottom:3%;width:41%;fill:#eef2e6;stroke:#0a4830;stroke-width:1.5}
+.fb-n path{--i:0;opacity:clamp(0,var(--s3)*26 - var(--i),1)}
+.fb-n .r1{--i:6}.fb-n .r2{--i:12}.fb-n .r3{--i:18}
+
+/* 7 box: flat panels fold up. The numbers follow the drawing in the brochure,
+   1219 x 1061 units: up is (0,-1), to the back is (280,-184). --o: how far a panel still lies flat. */
+.bx{--o:calc(1 - var(--s1))}
+.bx-r{inset:0;fill:none;stroke:var(--green);stroke-width:9;stroke-linecap:round}
+.bx-r path{stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--s4))*100);opacity:clamp(0,var(--s4)*8,1)}
+.bx-r .a{stroke-dasharray:none;opacity:clamp(0,var(--s4)*8 - 7,1)}
+.bx-b{left:10%;top:21%;width:80%;aspect-ratio:1219/1061;transform-origin:50% 80%;transform:scale(calc(.56 + .44*var(--s1)))}
+.bx-b>*{position:absolute}
+.bx-b>i{background:repeating-linear-gradient(90deg,rgb(255 255 255/.035) 0 .3rem,transparent .3rem .6rem),#0b4a30}
+.bx-f{left:3.86%;top:77.6%;width:91.9%;height:17.4%;clip-path:polygon(0 100%,74.8% 100%,100% 0,25% 0)}
+.bx .bx-f{background:#083823}
+.bx-b::before{content:"";position:absolute;left:0;right:-4%;bottom:0;height:22%;background:radial-gradient(closest-side,rgb(20 48 10/.5),transparent)}
+.bx-k{left:26.8%;top:11.7%;width:68.7%;height:66%;transform-origin:0 100%;transform:matrix(1,0,calc(var(--o)*-.4),calc(1 - .74*var(--o)),0,0)}
+.bx-l{--d:calc(1 - var(--o));--c:calc(.8*var(--o));left:3.86%;top:11.7%;width:22.97%;height:83.3%;clip-path:polygon(0 21.3%,100% 0,100% 79.2%,0 100%);transform-origin:0 100%;transform:matrix(calc(1 + .657*var(--c)),calc(.657*(var(--d) - 1)),var(--c),var(--d),0,0)}
+.bx .bx-l{background-color:#0a4129}
+.bx-a,.bx-i{left:2.46%;top:26.39%;width:71.37%;height:70.2%;transform-origin:0 97.7%;transform:matrix(1,0,calc(.4*var(--o)),calc(1 - 1.26*var(--o)),0,0)}
+.bx-i{opacity:clamp(0,(.2 - var(--s1))*60,1);clip-path:polygon(2.4% 4%,98% 4%,98% 97.7%,2.4% 97.7%)}
+.bx-s,.bx-j{--d:calc(1 - var(--o));--c:calc(-.8*var(--o));left:72.19%;top:11.31%;width:24.6%;height:84.35%;transform-origin:1.7% 99.3%;transform:matrix(calc(1 + .656*var(--c)),calc(.656*(var(--d) - 1)),var(--c),var(--d),0,0)}
+.bx-j{opacity:clamp(0,(.34 - var(--s1))*60,1);clip-path:polygon(1.7% 21%,95.7% .8%,95.7% 78.7%,1.7% 99.3%)}
+.bx-g{inset:0;width:100%;height:100%}
+.bx-g g{--i:0;--t:clamp(0,var(--s2)*1.8 - var(--i)*.4,1);transform:translateY(calc((1 - var(--t))*-620px));opacity:clamp(0,var(--t)*5,1)}
+.bx-g .g1{--i:1}.bx-g .g2{--i:2}
+.bx-o{left:2.46%;top:1.885%;width:94.3%;height:28.3%;transform:translateY(calc((1 - var(--s3))*-150%));opacity:clamp(0,var(--s3)*3,1)}
+
+/* 8 courier: parcels drop in, the neck is tied and sealed ------- */
+.cr{--ar:.82}
+.cr-b{left:18%;bottom:0;width:64%;aspect-ratio:840/1289}
+.cr-b>*{position:absolute}
+.cr-b>svg{inset:0;width:100%;height:100%}
+.cr-m{transform-origin:50% 22.5%;transform:scaleX(calc(1 - .55*var(--s2)));opacity:clamp(0,3 - var(--s2)*4,1)}
+.cr-p>g{--i:0;--t:clamp(0,var(--s1)*2.2 - var(--i)*.24,1);transform:translateY(calc(-900px + 1150px*var(--t)));opacity:clamp(0,var(--t)*8,1)}
+.cr-p .p1{--i:1}.cr-p .p2{--i:2}.cr-p .p3{--i:3}.cr-p .p4{--i:4}.cr-p .p5{--i:5}
+.cr-k{left:0;top:0;width:100%;height:23.27%;transform-origin:50% 96%;transform:scale(calc(1.5 - .5*var(--s2)),calc(.2 + .8*var(--s2)));opacity:clamp(0,var(--s2)*3 - .5,1)}
+.cr-t{left:59.5%;top:10.86%;width:23.8%;height:14.74%;transform-origin:11% 9%;transform:translateY(calc((1 - var(--s3))*-60%)) rotate(calc((1 - var(--s3))*-75deg));opacity:clamp(0,var(--s3)*4,1)}
+.cr-o{left:19.5%;top:65.5%;width:61%;height:11.5%;border:.25rem solid var(--lime);border-radius:.75rem;opacity:var(--s4);transform:scale(calc(1.25 - .25*var(--s4)))}
+.cr-n{bottom:5%;width:46%;aspect-ratio:420/645;opacity:clamp(0,var(--s4)*4,1)}
+.cr-n svg{width:100%;height:100%}
+.cr-n text{font:600 40px var(--display);letter-spacing:.02em}
+.cr-n.l{left:-4%;transform:translateX(calc((1 - var(--s4))*55%))}
+.cr-n.r{right:-4%;transform:translateX(calc((1 - var(--s4))*-55%))}
+
+/* 9 cement: the same sacks in dust, rain and sun --------------- */
+.ce .in{background:#e9ebe6}
+.ce i{inset:0}
+.ce-r{background:linear-gradient(#f9df92,#fdf3d2 60%);opacity:var(--s3)}
+.ce-n{background:linear-gradient(#7f929b,#b4c0c4 70%);opacity:calc(var(--s2)*(1 - var(--s3)))}
+.ce i.ce-s{inset:7% auto auto 42%;width:16%;aspect-ratio:1;border-radius:50%;background:#f2a51f;box-shadow:0 0 0 1rem rgb(242 165 31/.25),0 0 0 2.25rem rgb(242 165 31/.14);transform-origin:50% 480%;transform:rotate(calc(-58deg + 84deg*var(--s3)));opacity:clamp(0,var(--s3)*4,1)}
+.ce .cnt{left:5%;top:5%;font-size:clamp(1.5rem,3vw,2.75rem);opacity:var(--s3)}
+.ce i.ce-f{inset:80% 0 0;background:#b7b4a6}
+.ce-i{left:5%;bottom:7%;width:90%;aspect-ratio:1400/900}
+.ce-k{left:0;bottom:17%;width:100%;fill:#dcd8c8;stroke:#aba793;stroke-width:2}
+.ce-k path{--i:0;opacity:clamp(0,var(--s4)*6 - var(--i),1);transform:translateY(calc((1 - clamp(0,var(--s4)*4 - var(--i),1))*-70px))}
+.ce-k .k1{--i:1}.ce-k .k2{--i:2}.ce-k .k3{--i:3}
+.ce-d{inset:0;fill:#8c8775;filter:blur(1.25rem);opacity:calc(var(--s1)*(1 - clamp(0,var(--s2)*2,1))*.9);transform:translateX(calc((var(--s1) - .5)*9%)) scale(calc(.8 + .25*var(--s1)))}
+.ce i.ce-w{inset:-10%;background:url(../images/detail/rain.svg) 0 0/9rem;opacity:calc(var(--s2)*(1 - clamp(0,var(--s3)*2,1)))}
+.driven .ce-w{animation:rain .7s linear infinite}
+@keyframes rain{to{background-position:-2.25rem 9rem}}
+
+/* 10 liner: film goes into the woven bag ----------------------- */
+.li{--ar:.984}
+.li-i{left:0;bottom:0;width:100%;aspect-ratio:1400/1003}
+.li-o{inset:0;width:100%;height:100%}
+.li-l{fill:none;stroke:#7fa61e;stroke-width:11;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:calc((1 - var(--s1))*100);opacity:calc(1 - var(--s2))}
+.li-x{opacity:var(--s2)}
+.li-x .f{fill:rgb(127 151 210/.2);stroke:#6c83c4;stroke-width:6;stroke-dasharray:18 14}
+.li-x .p{fill:#d7b65c;opacity:.5;transform:translateY(calc((1 - var(--s3))*690px))}
+.li-g{fill:#d7b65c;opacity:calc(4*var(--s3)*(1 - var(--s3)))}
+.li-f{opacity:calc(clamp(0,var(--s2)*3,1)*(1 - clamp(0,var(--s4)*2,1)));transform:translateY(calc((1 - var(--s2))*-420px))}
+.li-f .c{fill:none;stroke:#fff;stroke-width:5;opacity:.8}
+.li-t{opacity:clamp(0,var(--s4)*2 - .5,1)}
+.li-t .t{fill:none;stroke:#5f7f12;stroke-width:15;stroke-linecap:round}
+.li-d{fill:#5b93cf;opacity:var(--s4);transform:translateY(calc((1 - var(--s4))*-90px))}
+
+/* 11 options and close-ups ------------------------------------- */
+.opt{padding-block:var(--sec);background:#f4f6ee}
+.opt ul{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem 1.25rem;margin-top:clamp(1.5rem,2.6vw,2.5rem)}
+.opt .op-6{grid-template-columns:repeat(6,1fr)}
+.opt svg{width:100%;margin-bottom:1rem;border-radius:1.5rem;background:#e2e8d2}
+.opt li p{margin-top:.25rem;line-height:1.45}
+.opt .f{fill:#fbfcf7}
+.opt .h{fill:#d5ddc0}
+.opt .l{fill:none;stroke:var(--green);stroke-width:2.5;stroke-linejoin:round}
+.opt .w{fill:none;stroke:#c3cab4;stroke-width:1.5}
+.opt .g{fill:none;stroke:#7fa61e;stroke-width:4.5;stroke-linecap:round}
+.opt .d{stroke-dasharray:9 8;stroke-width:3.5}
+.opt .z{stroke-dasharray:2 5;stroke-width:6;stroke-linecap:butt;stroke:var(--green)}
+.opt .b{stroke:var(--lime);stroke-width:11}
+.opt .v{fill:#a9bbe6;stroke:#5f77ba;stroke-width:2}
+.sw i{display:block;aspect-ratio:1400/774;border-radius:1.75rem;background:url(../images/detail/weave.svg) 0 0/2rem}
+.lam i{background:linear-gradient(112deg,rgb(255 255 255/.45) 14%,rgb(255 255 255/.95) 30%,rgb(255 255 255/.5) 42%,rgb(255 255 255/.45) 60%,rgb(255 255 255/.85) 72%,rgb(255 255 255/.45) 84%),url(../images/detail/weave.svg) 0 0/2rem}
+.dim,.wall{position:relative;grid-column:1/-1;aspect-ratio:1400/869;border-radius:1.75rem;background:linear-gradient(transparent 76%,var(--fl) 76%),var(--bg)}
+.dim picture{position:absolute;left:30%;top:8%;width:39.6%;height:74%}
+.dim img{height:100%;border-radius:0}
+.dim b{position:absolute;margin:0;line-height:1.25}
+.dim i{display:block;white-space:nowrap;font-style:normal;font-weight:400}
+.dim .d-w{left:31%;top:85%;width:28.2%;padding-top:.375rem;border-top:.1875rem solid var(--green);text-align:center}
+.dim .d-l{left:8%;top:19%;width:21%;height:62.8%;display:grid;align-content:center;padding-right:.875rem;border-right:.1875rem solid var(--green);text-align:right}
+.dim .d-b{left:71%;top:58%;padding-left:.875rem;border-left:.1875rem solid var(--green)}
+.wall{aspect-ratio:auto;overflow:hidden;background:#e4e7f1}
+.wall svg{width:100%}
+.wall text{font:600 22px var(--body);fill:var(--white);text-anchor:middle}
+.wall ol{display:flex;flex-wrap:wrap;gap:.25rem 1.25rem;padding:0 1.5rem 1.25rem;counter-reset:n;font-weight:600}
+.wall li::before{counter-increment:n;content:counter(n) " ";color:#5f7f12}
+.pk-l.ph{padding-bottom:0}
+.pk-l.ph img{aspect-ratio:1400/860;object-fit:cover;border-radius:1.75rem 1.75rem 0 0}
+
+/* 12 smaller screens ------------------------------------------- */
+@media (max-width:1199px){.opt .op-6{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:999px){
+  /* whatever comes from above is cut at the edge of the scene, so it never covers the heading */
+  .fm-v.sn{width:min(74%,21rem);clip-path:inset(-1rem -100vw -1.25rem)}
+  .opt ul{grid-template-columns:1fr 1fr}
+  .p-hero .p-i.ph{width:auto;height:21rem;margin:1.5rem calc(var(--gut)*-1) -3.5rem;-webkit-mask-image:linear-gradient(transparent,#000 24%);mask-image:linear-gradient(transparent,#000 24%)}
+}
+@media (max-width:699px){
+  .opt .op-6{grid-template-columns:1fr 1fr}
+  .dim{font-size:.8rem}
+  .dim .d-l{left:2%;width:27%}
+}

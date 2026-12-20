@@ -24,6 +24,11 @@
       }, { rootMargin: margin });
       io.observe(el);
     },
+    // Wrap every word of a heading, so the words can rise one after another.
+    split(el) {
+      el.innerHTML = el.textContent.trim().split(/\s+/).map((w) => `<span class="wd"><span>${w}</span></span>`).join(' ');
+      return $$('.wd > span', el);
+    },
     // Load GSAP and ScrollTrigger the first time a scene needs them.
     motion() {
       const add = (name) => new Promise((done, fail) => {
@@ -33,10 +38,29 @@
         s.onerror = fail;
         document.head.append(s);
       });
-      AP.gsap = AP.gsap || add('gsap').then(() => add('ScrollTrigger')).then(() => gsap.registerPlugin(ScrollTrigger));
+      AP.gsap = AP.gsap || add('gsap').then(() => add('ScrollTrigger')).then(measure);
       return AP.gsap;
     },
   });
+
+  const measure = () => {
+    gsap.registerPlugin(ScrollTrigger);
+    /* The library measures from the top of the page. Smooth scrolling would keep it from
+       getting there in time, so it is off while it measures. Reading the value back makes the
+       browser apply it at once. */
+    ScrollTrigger.addEventListener('refreshInit', () => { root.style.scrollBehavior = 'auto'; return getComputedStyle(root).scrollBehavior; });
+    ScrollTrigger.addEventListener('refresh', () => requestAnimationFrame(() => { root.style.scrollBehavior = ''; }));
+    /* Opening an answer or a late picture changes the heights below. */
+    let height = document.body.offsetHeight;
+    let timer;
+    new ResizeObserver(() => {
+      const now = document.body.offsetHeight;
+      if (now === height) return;
+      height = now;
+      clearTimeout(timer);
+      timer = setTimeout(() => ScrollTrigger.refresh(), 200);
+    }).observe(document.body);
+  };
 
   /* header */
   const head = $('[data-header]');
@@ -142,6 +166,16 @@
   if (location.hash) layOutAll();
   else addEventListener('load', () => idle(layOutNext));
   document.addEventListener('click', (e) => { if (e.target.closest('a[href^="#"]')) layOutAll(); }, true);
+
+  /* Start lazy pictures about one screen before their section arrives. */
+  addEventListener('load', () => {
+    const near = new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) return;
+      near.unobserve(e.target);
+      $$('img[loading=lazy]', e.target).forEach((i) => { i.loading = 'eager'; });
+    }), { rootMargin: '900px 0px' });
+    $$('main > section').forEach((x) => near.observe(x));
+  });
 
   /* small things */
   $$('[data-year]').forEach((y) => { y.textContent = new Date().getFullYear(); });
