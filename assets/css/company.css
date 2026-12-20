@@ -237,7 +237,6 @@
 .visit h2{font-size:clamp(2.250rem,3.8vw,3.750rem)}
 .visit address{margin-top:1.25rem;font-size:1.25rem;line-height:1.5}
 .visit p{margin:1rem 0 1.5rem;color:var(--muted);max-width:26em}
-@media (min-width:1100px){.ft-g:not(:has(.ft-c)){grid-template-columns:2fr 1.4fr 1fr}}
 
 /* 9 quote ------------------------------------------------------ */
 .rq{padding:calc(var(--head) + 1rem) 0 var(--sec);background:linear-gradient(#dfe6cf,#eff2e8)}
